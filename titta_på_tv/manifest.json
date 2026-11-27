@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "titta_på_tv",
+  "version": "1.1.0",
+  "description": "Skickar videon i aktiv flik till Apple TV:n via Home Assistant (script.apple_tv_spela).",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv8RyRHYuetAD5JucxH7BkuwmEpn/AdL9dD/fFZZRb0KB8ltv38fkhbpX5vbU2s2der1mw0EO5Mu+KRfRJAa36gGhAjutc6GmVDk/bX7SG4JuLHh89ystdq4MTuBsHtwdbsv/HywBbVsn4CsAOrZZVT2sMea1sDlREFm7tFQmwx7rZzS42EetCkNhdH74cAt0wKWkvNgSErpl9gKDesHKY1eadbmZvjFS2GU+NdDM+oaZe3u2ME7oyJWx0qEnizXbKSdYaFv19Elr93dcMTcj1Zm0KA7RbmiVdZeQv9VC5s1ebxj+5NfUvV2aj+Se2Tr9zOiq5DgTsXrpPtmjNoCLHwIDAQAB",
+  "icons": {
+    "16": "icons/goran_persson_16.png",
+    "32": "icons/goran_persson_32.png",
+    "48": "icons/goran_persson_48.png",
+    "128": "icons/goran_persson_128.png"
+  },
+  "action": {
+    "default_title": "titta_på_tv",
+    "default_icon": {
+      "16": "icons/goran_persson_16.png",
+      "32": "icons/goran_persson_32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "http://10.10.10.200/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Titta på TV"
+    }
+  }
+}

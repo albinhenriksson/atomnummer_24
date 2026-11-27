@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <title>titta_på_tv — inställningar</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: "Ubuntu Mono", monospace;
+      font-size: 18px;
+      line-height: 1.8;
+      background: #000;
+      color: #fff;
+      max-width: 46rem;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+    h1 { font-size: 1.6rem; display: flex; align-items: center; gap: 1rem; }
+    h1 img { width: 64px; height: 64px; border-radius: 8px; }
+    label { display: block; margin-top: 1.4rem; font-weight: bold; }
+    input {
+      font: inherit;
+      width: 100%;
+      box-sizing: border-box;
+      padding: .5rem .7rem;
+      background: #111;
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 4px;
+    }
+    input:focus { outline: 3px solid #ff5a5a; outline-offset: 2px; }
+    .knappar { margin-top: 1.6rem; display: flex; gap: 1rem; }
+    button {
+      font: inherit;
+      padding: .5rem 1.2rem;
+      background: #fff;
+      color: #000;
+      border: 2px solid #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button.sekundar { background: #000; color: #fff; }
+    #status { margin-top: 1.4rem; min-height: 1.8em; white-space: pre-wrap; }
+    .ok::before  { content: "OK  "; font-weight: bold; }
+    .fel::before { content: "FEL "; font-weight: bold; color: #ff5a5a; }
+    p.hjalp { color: #ddd; }
+    code { background: #222; padding: 0 .3rem; }
+  </style>
+</head>
+<body>
+  <h1><img src="icons/goran_persson_128.png" alt="">titta_på_tv</h1>
+
+  <p class="hjalp">
+    Token skapar du i HA: Profil → Säkerhet → Långlivade åtkomsttokens.
+    Den sparas bara lokalt i den här Chromium-profilen (<code>chrome.storage.local</code>),
+    aldrig i sync.
+  </p>
+
+  <label for="haUrl">Home Assistant</label>
+  <input id="haUrl" type="url" placeholder="http://10.10.10.200" spellcheck="false">
+
+  <label for="token">Long-lived access token</label>
+  <input id="token" type="password" autocomplete="off" spellcheck="false">
+
+  <div class="knappar">
+    <button id="spara">Spara</button>
+    <button id="testa" class="sekundar">Testa anslutningen</button>
+  </div>
+
+  <div id="status" role="status"></div>
+
+  <p class="hjalp">
+    Kortkommando: <code>Alt+Shift+T</code> (ändras under
+    <code>chrome://extensions/shortcuts</code>). Högerklick på länkar och videor
+    ger "Titta på TV".
+  </p>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>

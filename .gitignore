@@ -1,0 +1,4 @@
+# Privata nycklar och packade tillägg hör inte hemma här
+*.pem
+*.crx
+*.zip
