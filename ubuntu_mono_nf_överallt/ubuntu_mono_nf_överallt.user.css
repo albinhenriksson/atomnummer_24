@@ -1,0 +1,136 @@
+/* ==UserStyle==
+@name         UbuntuMono NF överallt
+@namespace    punktfiler
+@version      2.0.0
+@description  UbuntuMono Nerd Font på all text. Ikonfonter lämnas i fred.
+@author       Albin
+==/UserStyle== */
+
+/*
+ * Designprinciper (läs innan du "fixar" något):
+ *
+ * 1. Inget @import från Google Fonts. Den lokala fonten används via local().
+ *    Google serverar ohintade WOFF2 till Linux-UA:er, vilket troligen är
+ *    ögoncancern. Dessutom slapp vi en Google-request på varje sida.
+ *
+ * 2. Vårt alias "UBM Text" täcker ALDRIG Private Use Area. Ikonfonter bor i
+ *    PUA (U+E000–F8FF, U+F0000–10FFFF). Ett tecken där faller igenom till
+ *    nästa font i stacken, alltså sidans ikonfont, i stället för att bli tofu.
+ *
+ * 3. Specificitet 0 (allt ligger i :where). Sidans egna `!important` på
+ *    font-family vinner alltså alltid. Det är medvetet: icomoon & co skriver
+ *    `font-family: 'icomoon' !important` just för att överleva sånt här.
+ *    Gamla *:not(...) hade (0,1,0) och vann de striderna, vilket gav tofu.
+ *
+ * 4. Hellre undanta för mycket än för lite. Felaktigt undantag = lite text i
+ *    sidans font. Felaktig träff = tofu. Asymmetrin avgör.
+ *
+ * 5. --ubm-sidans-ikonfonter och [data-ubm-ikon] fylls i av extensionen
+ *    ubm_ikonvakt. Utan den funkar stilen ändå, bara med lite sämre täckning.
+ */
+
+/* ---------- Alias: text (allt utom PUA) ---------- */
+@font-face {
+  font-family: "UBM Text";
+  src: local("UbuntuMono Nerd Font"), local("UbuntuMonoNF"),
+       local("UbuntuMono Nerd Font Regular"),
+       local("UbuntuMono Nerd Font Mono"), local("UbuntuMonoNFM"),
+       local("Ubuntu Mono"), local("UbuntuMono-Regular");
+  font-weight: 1 549;
+  font-style: normal;
+  unicode-range: U+0000-DFFF, U+F900-EFFFF;
+}
+@font-face {
+  font-family: "UBM Text";
+  src: local("UbuntuMono Nerd Font Bold"), local("UbuntuMonoNF-Bold"),
+       local("UbuntuMono Nerd Font Mono Bold"), local("UbuntuMonoNFM-Bold"),
+       local("Ubuntu Mono Bold"), local("UbuntuMono-Bold");
+  font-weight: 550 1000;
+  font-style: normal;
+  unicode-range: U+0000-DFFF, U+F900-EFFFF;
+}
+@font-face {
+  font-family: "UBM Text";
+  src: local("UbuntuMono Nerd Font Italic"), local("UbuntuMonoNF-Italic"),
+       local("UbuntuMono Nerd Font Mono Italic"), local("UbuntuMonoNFM-Italic"),
+       local("Ubuntu Mono Italic"), local("UbuntuMono-Italic");
+  font-weight: 1 549;
+  font-style: italic;
+  unicode-range: U+0000-DFFF, U+F900-EFFFF;
+}
+@font-face {
+  font-family: "UBM Text";
+  src: local("UbuntuMono Nerd Font Bold Italic"), local("UbuntuMonoNF-BoldItalic"),
+       local("UbuntuMono Nerd Font Mono Bold Italic"), local("UbuntuMonoNFM-BoldItalic"),
+       local("Ubuntu Mono Bold Italic"), local("UbuntuMono-BoldItalic");
+  font-weight: 550 1000;
+  font-style: italic;
+  unicode-range: U+0000-DFFF, U+F900-EFFFF;
+}
+
+/* ---------- Alias: emoji ----------
+ * Fångar emoji innan de faller vidare ner i sidans fonter, så att Chromium
+ * inte laddar ner varenda webbfont bara för att hitta ett 🍺. */
+@font-face {
+  font-family: "UBM Emoji";
+  src: local("Noto Color Emoji"), local("NotoColorEmoji");
+  unicode-range: U+1F000-1FAFF, U+200D, U+20E3, U+FE0E-FE0F, U+E0020-E007F;
+}
+
+/* ---------- Sista utvägen (AV som standard) ----------
+ * Nerd Fonts har FA4, codicons och MDI på i stort sett samma kodpunkter som
+ * originalen. Det är därför VS Code ser rätt ut. Men en okänd ikonfont ger då
+ * FEL ikon i stället för tofu, och en lögn är värre än ett ärligt fel.
+ * Vill du ändå ha det: avkommentera och lägg "UBM PUA" före monospace nedan.
+ *
+@font-face {
+  font-family: "UBM PUA";
+  src: local("UbuntuMono Nerd Font"), local("UbuntuMonoNF");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFF;
+}
+*/
+
+/* ---------- Själva regeln ---------- */
+:where(html, html *):not(:where(
+  /* Märkta av extensionen: element som sidans egen CSS ger en ikonfont */
+  [data-ubm-ikon], [data-ubm-ikon] *,
+
+  /* Ligaturikoner (texten "search" blir en ikon). De ligger inte i PUA,
+     så de MÅSTE undantas per element. */
+  .material-icons, [class*="material-icons"], [class*="material-symbols"],
+  .google-symbols, .google-material-icons, .mat-ligature-font,
+  mat-icon, mat-icon *, .mat-icon, .mat-icon *,
+  [fonticon], [data-mat-icon-type="font"],
+
+  /* Font Awesome, codicons, Bootstrap, Glyphicons, icomoon-konventionen */
+  .fa, .fas, .far, .fal, .fad, .fab, .fass, .fasr,
+  [class^="fa-"], [class*=" fa-"],
+  .codicon, [class*="codicon-"],
+  .glyphicon, [class^="bi-"], [class*=" bi-"],
+  [class^="icon-"], [class*=" icon-"], .dashicons, [class*="dashicons-"],
+
+  /* Anthropic. OBS: bara Icon. Gamla filen satte Anthropicons på
+     [data-cds="Button"] också, alltså på knapptext. */
+  [data-cds="Icon"], [data-cds="Icon"] *,
+
+  /* Heuristik: LÖV-element som är dolda för skärmläsare eller har icon/symbol
+     i klassnamnet. Bara löv, eftersom aria-hidden på en hel app-rot
+     (modaler gör så) annars skulle slå ut hela sidan. */
+  [aria-hidden="true"]:not(:has(*)),
+  [class*="icon" i]:not(:has(*)),
+  [class*="symbol" i]:not(:has(*))
+)) {
+  font-family:
+    "UBM Text",
+    "UBM Emoji",
+    var(--ubm-sidans-ikonfonter, "UBM ingenting"),
+    "Material Symbols Outlined", "Material Symbols Rounded", "Material Symbols Sharp",
+    "Material Icons", "Material Icons Outlined", "Material Icons Round",
+    "Material Icons Sharp", "Material Icons Two Tone",
+    "Google Symbols", "Google Material Icons",
+    "Font Awesome 7 Pro", "Font Awesome 7 Free", "Font Awesome 7 Brands",
+    "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 6 Brands",
+    "Font Awesome 5 Pro", "Font Awesome 5 Free", "Font Awesome 5 Brands",
+    "FontAwesome", "codicon", "bootstrap-icons", "Glyphicons Halflings", "icomoon",
+    monospace !important;
+}
